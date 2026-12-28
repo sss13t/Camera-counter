@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>บันทึกเฉลยการโยนกุ้ง</title>
+<style>
+  :root {
+    --bg:#121417; --panel:#1b1e23; --panel2:#23272e; --line:#2f343c; --text:#e8e8e8; --dim:#8f96a1;
+    --must:#3ecf6e; --not:#ff6b6b; --sys:#f2b33d; --acc:#5aa9ff;
+  }
+  * { box-sizing:border-box; }
+  html, body { height:100%; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.4 "Segoe UI", Tahoma, sans-serif;
+         display:flex; flex-direction:column; overflow:hidden; }
+  button, .btn { background:var(--panel2); color:var(--text); border:1px solid var(--line); border-radius:6px;
+                 padding:5px 10px; cursor:pointer; font:inherit; white-space:nowrap; }
+  button:hover, .btn:hover { border-color:var(--acc); }
+  button.on { background:#244064; border-color:var(--acc); }
+  button.primary { background:#1f5130; border-color:#2f7a48; }
+  input[type=file] { display:none; }
+
+  header { display:flex; align-items:center; gap:10px; padding:6px 12px; background:var(--panel); border-bottom:1px solid var(--line); }
+  #clip { font-weight:600; font-size:15px; }
+  #status { color:var(--dim); font-size:12px; flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  details.files { position:relative; }
+  details.files summary { list-style:none; }
+  details.files summary::-webkit-details-marker { display:none; }
+  details.files .menu { position:absolute; right:0; top:34px; z-index:5; background:var(--panel); border:1px solid var(--line);
+                        border-radius:8px; padding:8px; display:flex; flex-direction:column; gap:6px; width:240px; }
+
+  main { flex:1; display:grid; grid-template-columns:minmax(0,1fr) 330px; gap:10px; padding:10px; min-height:0; }
+  #left { display:flex; flex-direction:column; gap:8px; min-height:0; }
+  #stage { position:relative; flex:1; min-height:0; background:#000; border-radius:8px; overflow:hidden;
+           display:flex; align-items:center; justify-content:center; }
+  #stageInner { position:relative; }
+  video { display:block; max-width:100%; max-height:100%; }
+  #overlay { position:absolute; left:0; top:0; }
+  #focusBanner { position:absolute; left:12px; bottom:12px; background:rgba(0,0,0,.72); padding:6px 12px; border-radius:6px;
+                 font-size:15px; pointer-events:none; }
+  #focusBanner b { color:var(--must); }
+
+  #transport { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  #time { font:600 18px Consolas, monospace; min-width:150px; }
+  .grp { display:flex; gap:4px; }
+  .sep { width:1px; height:24px; background:var(--line); margin:0 4px; }
+  #hint { color:var(--sys); font-size:13px; }
+
+  #lanesWrap { background:var(--panel); border-radius:8px; padding:6px 8px; }
+  #lanesHead { display:flex; justify-content:space-between; color:var(--dim); font-size:12px; margin-bottom:4px; }
+  #lanesHead .lg span { margin-left:12px; }
+  .sw { display:inline-block; width:10px; height:10px; border-radius:2px; vertical-align:-1px; margin-right:4px; }
+  #lanes { width:100%; display:block; cursor:pointer; }
+
+  aside { background:var(--panel); border-radius:8px; padding:10px; display:flex; flex-direction:column; gap:10px; min-height:0; overflow:auto; }
+  h3 { margin:0; font-size:12px; color:var(--dim); font-weight:600; text-transform:uppercase; letter-spacing:.04em; }
+  #seatGrid { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+  .seat { background:var(--panel2); border:1px solid var(--line); border-radius:8px; padding:6px 8px; cursor:pointer; position:relative; }
+  .seat:hover { border-color:var(--acc); }
+  .seat.focus { border-color:var(--must); box-shadow:0 0 0 1px var(--must) inset; }
+  .seat .nm { font-weight:700; font-size:15px; }
+  .seat .cap { color:var(--dim); font-size:12px; margin-left:4px; }
+  .seat .key { position:absolute; right:7px; top:6px; font:600 11px Consolas, monospace; color:var(--dim);
+               border:1px solid var(--line); border-radius:4px; padding:0 4px; }
+  .seat .cnt { font-size:12px; color:var(--dim); margin-top:2px; }
+  .seat .cnt b.m { color:var(--must); } .seat .cnt b.s { color:var(--sys); }
+  .seat .bad { color:var(--sys); font-size:12px; }
+  #events { font:12px Consolas, monospace; display:flex; flex-direction:column; gap:1px; }
+  #events div { display:grid; grid-template-columns:40px 1fr 50px 24px; align-items:center; padding:2px 6px; border-radius:4px; cursor:pointer; }
+  #events .del { padding:0 6px; line-height:18px; color:var(--not); background:transparent; border-color:transparent; }
+  #events .del:hover { border-color:var(--not); }
+  #events div:hover { background:var(--panel2); }
+  #events div.sel { background:#2b3d58; }
+  .must { color:var(--must); } .not { color:var(--not); }
+  details.help summary { cursor:pointer; color:var(--dim); font-size:12px; }
+  details.help div { font-size:12px; color:var(--dim); margin-top:6px; line-height:1.6; }
+  details.help b { color:var(--text); font-family:Consolas, monospace; }
+  .totals { font-size:13px; }
+  .totals b { font-size:15px; }
+</style>
+</head>
+<body>
+<header>
+  <span id="clip">ยังไม่ได้เปิดคลิป</span>
+  <span id="status"></span>
+  <details class="files">
+    <summary class="btn">เปิดไฟล์ ▾</summary>
+    <div class="menu">
+      <label class="btn">คลิปวิดีโอ<input type="file" id="fVideo" accept="video/*"></label>
+      <label class="btn">config ที่นั่ง (.json)<input type="file" id="fConfig" accept=".json"></label>
+      <label class="btn">ผลนับของระบบ (_result.json)<input type="file" id="fResult" accept=".json"></label>
+      <label class="btn">เฉลยที่บันทึกไว้ (_labels.json)<input type="file" id="fLabels" accept=".json"></label>
+    </div>
+  </details>
+  <button id="bExport" class="primary">บันทึกเฉลย (.json)</button>
+</header>
+
+<main>
+  <section id="left">
+    <div id="stage">
+      <div id="stageInner">
+        <video id="v" preload="auto"></video>
+        <canvas id="overlay"></canvas>
+        <div id="focusBanner"></div>
+      </div>
+    </div>
+
+    <div id="transport">
+      <button id="bPlay" title="Space">▶ เล่น</button>
+      <div class="grp">
+        <button data-step="-1" title="Shift+←">−1 วิ</button>
+        <button data-step="-0.0333" title="←">−1 เฟรม</button>
+        <button data-step="0.0333" title="→">+1 เฟรม</button>
+        <button data-step="1" title="Shift+→">+1 วิ</button>
+      </div>
+      <span id="time">0.00 s</span>
+      <div class="grp" id="rates">
+        <button data-rate="0.25">¼x</button><button data-rate="0.5">½x</button>
+        <button data-rate="1">1x</button><button data-rate="2">2x</button>
+      </div>
+      <span class="sep"></span>
+      <button id="bBoxes" title="B">กรอบที่นั่ง</button>
+      <span id="hint"></span>
+    </div>
+
+    <div id="lanesWrap">
+      <div id="lanesHead">
+        <span>ไทม์ไลน์ต่อที่นั่ง — คลิกเพื่อกระโดดไปเวลานั้น &nbsp;
+          <button id="bZoom" style="padding:1px 8px">ซูม 30 วิ</button></span>
+        <span class="lg"><span><i class="sw" style="background:var(--sys)"></i>ระบบนับ</span>
+          <span><i class="sw" style="background:var(--must)"></i>เฉลย: โยน</span>
+          <span><i class="sw" style="background:var(--not)"></i>เฉลย: ระบบนับเกิน</span>
+          <span><i class="sw" style="border:2px solid #fff"></i>ระบบพลาด</span></span>
+      </div>
+      <canvas id="lanes"></canvas>
+    </div>
+  </section>
+
+  <aside>
+    <div class="totals" id="totals"></div>
+    <h3>ที่นั่ง — คลิกเพื่อเลือกที่นั่งที่จะกดเฉลย</h3>
+    <div id="seatGrid"></div>
+    <details class="help">
+      <summary>วิธีใช้และคีย์ลัด</summary>
+      <div>
+        1. เลือกที่นั่งทางขวา (หรือคลิกตัวคนในคลิป)<br>
+        2. เล่นคลิป ทุกครั้งที่คนนั้นโยนกุ้งลงราง กด <b>D</b> (หรือ <b>Enter</b>)<br>
+        3. ระบบนับแต่ไม่ใช่การโยน: <b>Shift+D</b><br>
+        <b>N</b> / <b>P</b> = ไปจุดที่ระบบกับเฉลยไม่ตรงกัน ของที่นั่งที่เลือก<br>
+        <b>Space</b> เล่น/หยุด · <b>← →</b> ทีละเฟรม · <b>Shift+← →</b> ทีละ 1 วิ<br>
+        <b>Z</b> ยกเลิกอันล่าสุด · <b>Del</b> ลบอันที่เลือก · <b>B</b> แสดง/ซ่อนกรอบ · <b>Esc</b> เลิกเลือกที่นั่ง<br>
+        กดเฉลยที่นั่งอื่นโดยไม่ต้องเลือกก่อน: <b>1-8</b> = T1-T8, <b>Q W E R T Y U</b> = B1-B7
+        ระยะจับคู่กับระบบ <input id="tol" type="number" value="0.8" step="0.1" min="0.1" style="width:52px"> วิ
+      </div>
+    </details>
+    <h3 id="evTitle">รายการที่บันทึก</h3>
+    <button id="bDelAll" style="display:none; color:var(--not)"></button>
+    <div id="events"></div>
+  </aside>
+</main>
+
+<script>
+"use strict";
+const TOP_KEYS = {"1":"T1","2":"T2","3":"T3","4":"T4","5":"T5","6":"T6","7":"T7","8":"T8"};
+const BOT_KEYS = {"q":"B1","w":"B2","e":"B3","r":"B4","t":"B5","y":"B6","u":"B7"};
+const KEY_SEAT = Object.assign({}, TOP_KEYS, BOT_KEYS);
+const SEAT_KEY = Object.fromEntries(Object.entries(KEY_SEAT).map(([k, s]) => [s, k.toUpperCase()]));
+const ALL_SEATS = [...Object.values(TOP_KEYS), ...Object.values(BOT_KEYS)];
+
+const $ = (id) => document.getElementById(id);
+const v = $("v"), ov = $("overlay"), lanes = $("lanes");
+
+let clipName = "";
+let fps = 30;
+let seats = {};          // seat -> {box:[x0,y0,x1,y1], cap, row:'top'|'bottom'}
+let sysTimes = {};       // seat -> [t]
+let events = [];         // {seat, t, kind:'must'|'not'}
+let added = [];          // events in the order they were added, for undo
+let selected = -1;
+let focusSeat = null;
+let showBoxes = false;
+let zoom = false;
+let hoverSeat = null;
+let flash = null;        // {seat, kind, until}
+
+function setStatus(s) { $("status").textContent = s; }
+function storeKey() { return "label_tool:" + clipName; }
+function save() { if (clipName) localStorage.setItem(storeKey(), JSON.stringify(events)); }
+function round2(x) { return Math.round(x * 100) / 100; }
+function rowOf(s) {
+  const r = String((seats[s] && seats[s].row) || s).toLowerCase();   // configs use "top" / "bot"
+  return r.startsWith("b") ? "bottom" : "top";
+}
+
+// ---------------- loading ----------------
+$("fVideo").onchange = (e) => { const f = e.target.files[0]; if (f) openVideo(URL.createObjectURL(f), f.name); };
+
+function openVideo(src, fileName) {
+  clipName = fileName.split(/[\\/]/).pop().replace(/\.[^.]+$/, "");
+  v.src = src;
+  const saved = localStorage.getItem(storeKey());
+  events = saved ? JSON.parse(saved) : [];
+  added = []; selected = -1;
+  $("clip").textContent = clipName;
+  setStatus(saved ? "โหลดเฉลยที่บันทึกค้างไว้ " + events.length + " รายการ" : "");
+  refresh();
+  if (location.protocol.startsWith("http")) guessFiles();
+}
+
+// When served over http, find the seat config and the system result of this clip by name.
+async function guessFiles() {
+  const name = clipName;
+  const tryJson = async (path) => { try { const r = await fetch(path); return r.ok ? await r.json() : null; } catch { return null; } };
+  if (!Object.keys(seats).length) {
+    const cfg = await tryJson(`configs/stations_config_${name}.json`);
+    if (cfg && name === clipName) applyConfig(cfg);
+  }
+  if (!Object.keys(sysTimes).length) {
+    const res = (await tryJson(`output/${name}_lane_result.json`)) || (await tryJson(`output/${name}_result.json`));
+    if (res && name === clipName) applyResult(res);
+  }
+}
+v.onloadedmetadata = () => { layout(); refresh(); };
+new ResizeObserver(() => layout()).observe($("stage"));
+
+function readJson(file, cb) {
+  const r = new FileReader();
+  r.onload = () => { try { cb(JSON.parse(r.result)); } catch (err) { alert("อ่านไฟล์ไม่ได้: " + err); } };
+  r.readAsText(file);
+}
+$("fConfig").onchange = (e) => { const f = e.target.files[0]; if (f) readJson(f, applyConfig); };
+$("fResult").onchange = (e) => { const f = e.target.files[0]; if (f) readJson(f, applyResult); };
+
+function applyConfig(cfg) {
+  const src = cfg.workers || cfg.stations || {};
+  seats = {};
+  for (const [seat, w] of Object.entries(src)) {
+    if (w && Array.isArray(w.box)) seats[seat] = { box: w.box, cap: w.cap_id || "", row: w.row };
+  }
+  setStatus("config: " + Object.keys(seats).length + " ที่นั่ง");
+  layout(); refresh();
+}
+
+function applyResult(res) {
+  sysTimes = {};
+  if (res.fps) fps = res.fps;
+  for (const w of res.workers || []) {
+    for (const ts of w.tosses || []) {
+      const s = ts.station || (w.stations || [])[0];
+      if (s) (sysTimes[s] = sysTimes[s] || []).push(ts.time_s);
+    }
+  }
+  for (const s in sysTimes) sysTimes[s].sort((a, b) => a - b);
+  const n = Object.values(sysTimes).reduce((a, b) => a + b.length, 0);
+  setStatus("ผลนับระบบ: " + n + " ครั้ง");
+  layout(); refresh();
+}
+
+$("fLabels").onchange = (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  readJson(f, (d) => {
+    const entry = d.must ? d : (d[clipName] || Object.values(d)[0] || {});
+    events = [];
+    for (const [s, ts] of Object.entries(entry.must || {})) ts.forEach((t) => events.push({ seat: s, t, kind: "must" }));
+    for (const [s, ts] of Object.entries(entry.not || {})) ts.forEach((t) => events.push({ seat: s, t, kind: "not" }));
+    sortEvents(); added = []; save(); refresh();
+    setStatus("โหลดเฉลย " + events.length + " รายการ");
+  });
+};
+
+$("bExport").onclick = () => {
+  const must = {}, not = {};
+  for (const ev of events) {
+    const tgt = ev.kind === "must" ? must : not;
+    (tgt[ev.seat] = tgt[ev.seat] || []).push(round2(ev.t));
+  }
+  const out = {};
+  out[clipName || "clip"] = {
+    note: "labelled with label_tool.html on " + new Date().toISOString().slice(0, 10) + "; times in seconds",
+    must, not,
+  };
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], { type: "application/json" }));
+  a.download = (clipName || "clip") + "_labels.json";
+  a.click();
+};
+
+// Auto-load when served over http, e.g. ?video=videos/X.mp4&config=configs/...&result=output/X_result.json
+async function autoLoad() {
+  const q = new URLSearchParams(location.search);
+  const loadJson = async (path) => {
+    const r = await fetch(path);
+    if (!r.ok) throw new Error(path + " → " + r.status);
+    return r.json();
+  };
+  try {
+    if (q.get("video")) openVideo(q.get("video"), q.get("video"));
+    if (q.get("config")) applyConfig(await loadJson(q.get("config")));
+    if (q.get("result")) applyResult(await loadJson(q.get("result")));
+    if (q.get("video")) setStatus("โหลดคลิป, config และผลนับแล้ว" + (events.length ? " · เฉลยค้างไว้ " + events.length + " รายการ" : "") + " · เลือกที่นั่งทางขวาเพื่อเริ่ม");
+  } catch (err) {
+    setStatus("โหลดอัตโนมัติไม่สำเร็จ: " + err.message);
+  }
+}
+
+// ---------------- recording ----------------
+function sortEvents() { events.sort((a, b) => a.t - b.t); }
+
+function addEvent(seat, kind) {
+  if (!clipName || !seat) return;
+  const ev = { seat, t: round2(v.currentTime), kind };
+  events.push(ev); added.push(ev);
+  sortEvents();
+  selected = events.indexOf(ev);
+  flash = { seat, kind, until: performance.now() + 450 };
+  save(); refresh();
+}
+
+function undoLast() {
+  const idx = events.indexOf(added.pop());
+  if (idx < 0) return;
+  events.splice(idx, 1); selected = -1; save(); refresh();
+}
+
+function setFocus(s) {
+  focusSeat = (s && s === focusSeat) ? null : s;
+  $("hint").textContent = "";
+  refresh();
+}
+
+function normBox(b) {
+  if (Math.max(...b) <= 1.0001) return b;
+  const W = v.videoWidth || 1, H = v.videoHeight || 1;
+  return [b[0] / W, b[1] / H, b[2] / W, b[3] / H];
+}
+
+function seatAt(nx, ny) {
+  let best = null, bestD = 1e9;
+  for (const [s, w] of Object.entries(seats)) {
+    const [x0, y0, x1, y1] = normBox(w.box);
+    if (nx >= x0 && nx <= x1 && ny >= y0 && ny <= y1) {
+      const d = Math.hypot(nx - (x0 + x1) / 2, ny - (y0 + y1) / 2);   // overlapping boxes: nearest centre wins
+      if (d < bestD) { bestD = d; best = s; }
+    }
+  }
+  return best;
+}
+
+function evtSeat(e) {
+  const r = ov.getBoundingClientRect();
+  return seatAt((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
+}
+ov.onmousemove = (e) => { hoverSeat = evtSeat(e); };
+ov.onmouseleave = () => { hoverSeat = null; };
+ov.onclick = (e) => {
+  if (!Object.keys(seats).length) { $("hint").textContent = "ยังไม่ได้โหลด config ที่นั่ง — กด \"เปิดไฟล์ ▾\" แล้วเลือก config ที่นั่ง"; return; }
+  const s = evtSeat(e);
+  if (!s) { togglePlay(); return; }
+  if (focusSeat && s === focusSeat) addEvent(s, e.shiftKey ? "not" : "must");
+  else if (e.altKey || !focusSeat) { setFocus(s); }
+  else addEvent(s, e.shiftKey ? "not" : "must");
+};
+
+function togglePlay() { v.paused ? v.play() : v.pause(); }
+function seekBy(d) { v.pause(); v.currentTime = Math.min(v.duration || 0, Math.max(0, v.currentTime + d)); }
+
+$("bPlay").onclick = togglePlay;
+document.querySelectorAll("[data-step]").forEach((b) => {
+  b.onclick = () => { const d = parseFloat(b.dataset.step); seekBy(Math.abs(d) < 0.5 ? Math.sign(d) / fps : d); };
+});
+document.querySelectorAll("[data-rate]").forEach((b) => { b.onclick = () => { v.playbackRate = parseFloat(b.dataset.rate); refresh(); }; });
+$("bBoxes").onclick = () => { showBoxes = !showBoxes; refresh(); };
+$("bZoom").onclick = () => { zoom = !zoom; refresh(); };
+$("tol").oninput = refresh;
+v.onplay = v.onpause = refresh;
+
+document.onkeydown = (e) => {
+  if (e.target.tagName === "INPUT") return;
+  const code = e.code;                         // physical key: works with the Thai layout too
+  let seat = null;
+  if (/^Digit[1-8]$/.test(code)) seat = TOP_KEYS[code.slice(5)];
+  else if (/^Key[QWERTYU]$/.test(code)) seat = BOT_KEYS[code.slice(3).toLowerCase()];
+  // holding a key down must not add a label on every auto-repeat
+  if (seat) { if (!e.repeat) addEvent(seat, e.shiftKey ? "not" : "must"); e.preventDefault(); return; }
+  switch (code) {
+    case "KeyD": case "Enter": case "NumpadEnter":
+      if (e.repeat) break;
+      if (focusSeat) addEvent(focusSeat, e.shiftKey ? "not" : "must");
+      else $("hint").textContent = "เลือกที่นั่งก่อน แล้วกด D";
+      break;
+    case "Space": togglePlay(); break;
+    case "ArrowLeft": seekBy(e.shiftKey ? -1 : -1 / fps); break;
+    case "ArrowRight": seekBy(e.shiftKey ? 1 : 1 / fps); break;
+    case "BracketLeft": v.playbackRate = Math.max(0.1, v.playbackRate / 1.5); break;
+    case "BracketRight": v.playbackRate = Math.min(4, v.playbackRate * 1.5); break;
+    case "KeyZ": undoLast(); break;
+    case "Delete": case "Backspace":
+      if (selected >= 0) { events.splice(selected, 1); selected = -1; save(); }
+      break;
+    case "KeyB": showBoxes = !showBoxes; break;
+    case "KeyN": jumpMismatch(+1); break;
+    case "KeyP": jumpMismatch(-1); break;
+    case "Escape": setFocus(null); break;
+    default: return;
+  }
+  e.preventDefault(); refresh();
+};
+
+// ---------------- comparison ----------------
+function seatOrder(a, b) {
+  const ia = ALL_SEATS.indexOf(a), ib = ALL_SEATS.indexOf(b);
+  return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b);
+}
+function seatList() {
+  return [...new Set([...Object.keys(seats), ...Object.keys(sysTimes), ...events.map((e) => e.seat)])].sort(seatOrder);
+}
+
+function compare() {
+  const tol = parseFloat($("tol").value) || 0.8;
+  const rows = {}; const mismatches = [];
+  for (const s of seatList()) {
+    const mine = events.filter((e) => e.seat === s && e.kind === "must").map((e) => e.t);
+    const notT = events.filter((e) => e.seat === s && e.kind === "not").map((e) => e.t);
+    const sys = (sysTimes[s] || []).slice();
+    const used = new Array(sys.length).fill(false);
+    let match = 0; const missed = [];
+    for (const t of mine) {
+      let best = -1, bd = tol;
+      sys.forEach((st, i) => { const d = Math.abs(st - t); if (!used[i] && d <= bd) { bd = d; best = i; } });
+      if (best >= 0) { used[best] = true; match++; } else missed.push(t);
+    }
+    // a system count already marked "not" is a confirmed extra, not an open question
+    const extra = sys.filter((st, i) => !used[i]);
+    const open = extra.filter((st) => !notT.some((t) => Math.abs(t - st) <= tol));
+    rows[s] = { mine: mine.length, sys: sys.length, match, missed, extra, open, notT };
+    missed.forEach((t) => mismatches.push({ t, s, what: "missed" }));
+    open.forEach((t) => mismatches.push({ t, s, what: "extra" }));
+  }
+  mismatches.sort((a, b) => a.t - b.t);
+  return { rows, mismatches };
+}
+
+function jumpMismatch(dir) {
+  let { mismatches } = compare();
+  if (focusSeat) mismatches = mismatches.filter((m) => m.s === focusSeat);
+  if (!mismatches.length) { $("hint").textContent = "ไม่มีจุดที่ไม่ตรงกัน" + (focusSeat ? "ของ " + focusSeat : ""); return; }
+  const now = v.currentTime;
+  const list = dir > 0 ? mismatches.filter((m) => m.t - 1 > now + 0.05) : mismatches.filter((m) => m.t - 1 < now - 0.05).reverse();
+  const m = list[0] || (dir > 0 ? mismatches[0] : mismatches[mismatches.length - 1]);
+  v.pause(); v.currentTime = Math.max(0, m.t - 1.0);
+  $("hint").textContent = m.s + " ที่ " + m.t.toFixed(2) + " วิ: " +
+    (m.what === "missed" ? "เฉลยว่าโยน แต่ระบบไม่นับ" : "ระบบนับ แต่ยังไม่มีเฉลย → ถ้าโยนจริงกด D, ถ้าไม่ใช่กด Shift+D");
+}
+
+// ---------------- layout & drawing ----------------
+const LANE_H = 15, LABEL_W = 46;
+
+function layout() {
+  // size the video to fit the stage, then lay the overlay exactly on top of it
+  const st = $("stage");
+  if (v.videoWidth) {
+    const k = Math.min(st.clientWidth / v.videoWidth, st.clientHeight / v.videoHeight);
+    v.style.width = Math.floor(v.videoWidth * k) + "px";
+    v.style.height = Math.floor(v.videoHeight * k) + "px";
+  }
+  ov.width = v.clientWidth; ov.height = v.clientHeight;
+  ov.style.width = v.clientWidth + "px"; ov.style.height = v.clientHeight + "px";
+  const n = Math.max(1, seatList().length);
+  lanes.width = lanes.clientWidth;
+  lanes.height = n * LANE_H + 16;
+  lanes.style.height = lanes.height + "px";
+}
+
+function roundRect(c, x, y, w, h, r) {
+  c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r);
+  c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
+}
+
+function drawOverlay() {
+  const c = ov.getContext("2d"), W = ov.width, H = ov.height;
+  c.clearRect(0, 0, W, H);
+  if (!W) return;
+  const px = (b) => { const [x0, y0, x1, y1] = normBox(b); return [x0 * W, y0 * H, (x1 - x0) * W, (y1 - y0) * H]; };
+
+  // dim everything except the focused seat
+  if (focusSeat && seats[focusSeat]) {
+    const [X, Y, BW, BH] = px(seats[focusSeat].box);
+    c.save(); c.fillStyle = "rgba(0,0,0,0.45)";
+    c.beginPath(); c.rect(0, 0, W, H); c.rect(X + BW, Y, -BW, BH); c.fill("evenodd"); c.restore();
+  }
+
+  const now = performance.now();
+  c.font = "600 12px Segoe UI";
+  for (const [s, w] of Object.entries(seats)) {
+    const [X, Y, BW, BH] = px(w.box);
+    const isFocus = s === focusSeat, isHover = s === hoverSeat;
+    const isFlash = flash && flash.seat === s && now < flash.until;
+    if (showBoxes || isFocus || isHover || isFlash) {
+      c.lineWidth = isFlash ? 4 : isFocus ? 2.5 : 1.5;
+      c.strokeStyle = isFlash ? (flash.kind === "not" ? "#ff6b6b" : "#3ecf6e")
+                    : isFocus ? "#3ecf6e" : isHover ? "#5aa9ff" : "rgba(90,169,255,0.45)";
+      c.strokeRect(X, Y, BW, BH);
+    }
+    // small tag on the outer edge of the box (away from the conveyor), with the shortcut key
+    const label = s + (SEAT_KEY[s] ? " · " + SEAT_KEY[s] : "");
+    const tw = c.measureText(label).width + 10, th = 17;
+    const tx = X + BW / 2 - tw / 2;
+    // tag on the worker's side of the box (top row: top edge, bottom row: bottom edge), away from the belt
+    const ty = rowOf(s) === "bottom" ? Y + BH - th - 3 : Y + 3;
+    c.globalAlpha = focusSeat && !isFocus ? 0.45 : 0.9;
+    c.fillStyle = isFocus ? "#1f5130" : isFlash ? (flash.kind === "not" ? "#7a2626" : "#1f5130") : "rgba(0,0,0,0.7)";
+    roundRect(c, tx, ty, tw, th, 4); c.fill();
+    c.fillStyle = "#fff"; c.fillText(label, tx + 5, ty + 12.5);
+    c.globalAlpha = 1;
+  }
+}
+
+function drawLanes() {
+  const c = lanes.getContext("2d"), W = lanes.width, H = lanes.height;
+  c.clearRect(0, 0, W, H);
+  const D = v.duration || 1, now = v.currentTime;
+  const t0 = zoom ? Math.max(0, Math.min(D - 30, now - 15)) : 0;
+  const t1 = zoom ? Math.min(D, t0 + 30) : D;
+  const x = (t) => LABEL_W + ((t - t0) / (t1 - t0)) * (W - LABEL_W);
+  const { rows } = compare();
+  const list = seatList();
+  const tol = parseFloat($("tol").value) || 0.8;
+  c.font = "11px Segoe UI";
+  list.forEach((s, i) => {
+    const y = i * LANE_H;
+    if (s === focusSeat) { c.fillStyle = "#24402c"; c.fillRect(0, y, W, LANE_H); }
+    else if (i % 2) { c.fillStyle = "#1f2228"; c.fillRect(0, y, W, LANE_H); }
+    c.fillStyle = s === focusSeat ? "#3ecf6e" : "#8f96a1";
+    c.fillText(s, 6, y + 11);
+    const r = rows[s] || { missed: [], open: [] };
+    for (const t of sysTimes[s] || []) {
+      if (t < t0 || t > t1) continue;
+      c.fillStyle = "#f2b33d"; c.fillRect(x(t) - 1, y + 2, 2, 5);
+    }
+    for (const e of events) {
+      if (e.seat !== s || e.t < t0 || e.t > t1) continue;
+      c.fillStyle = e.kind === "must" ? "#3ecf6e" : "#ff6b6b";
+      c.fillRect(x(e.t) - 1, y + 8, 2, 5);
+      if (e.kind === "must" && r.missed.some((m) => Math.abs(m - e.t) < 1e-6)) {
+        c.strokeStyle = "#fff"; c.lineWidth = 1; c.strokeRect(x(e.t) - 3, y + 1, 6, LANE_H - 2);
+      }
+    }
+  });
+  // time axis
+  const ay = list.length * LANE_H + 2;
+  c.fillStyle = "#8f96a1";
+  const step = (t1 - t0) > 60 ? 30 : 5;
+  for (let t = Math.ceil(t0 / step) * step; t <= t1; t += step) {
+    c.fillRect(x(t), ay, 1, 4); c.fillText(t + "s", x(t) + 2, ay + 12);
+  }
+  c.fillStyle = "#fff"; c.fillRect(x(now) - 1, 0, 2, list.length * LANE_H);
+}
+
+lanes.onclick = (e) => {
+  const r = lanes.getBoundingClientRect();
+  const D = v.duration || 0, now = v.currentTime;
+  const t0 = zoom ? Math.max(0, Math.min(D - 30, now - 15)) : 0;
+  const t1 = zoom ? Math.min(D, t0 + 30) : D;
+  const frac = (e.clientX - r.left - LABEL_W) / (r.width - LABEL_W);
+  const i = Math.floor((e.clientY - r.top) / LANE_H);
+  const s = seatList()[i];
+  if (s && s !== focusSeat) setFocus(s);
+  if (frac >= 0) { v.pause(); v.currentTime = t0 + Math.min(1, frac) * (t1 - t0); }
+};
+
+function renderSide() {
+  const { rows } = compare();
+  let tot = { mine: 0, sys: 0, match: 0, missed: 0, open: 0 };
+  const grid = $("seatGrid"); grid.innerHTML = "";
+  // two columns: top row on the left, bottom row on the right
+  const list = seatList();
+  const top = list.filter((s) => rowOf(s) === "top"), bot = list.filter((s) => rowOf(s) !== "top");
+  const n = Math.max(top.length, bot.length);
+  for (let i = 0; i < n; i++) {
+    for (const s of [top[i], bot[i]]) {
+      const d = document.createElement("div");
+      if (!s) { grid.appendChild(d); continue; }
+      const r = rows[s];
+      const checked = r.sys - r.open.length;          // system counts you confirmed (D) or rejected (Shift+D)
+      tot.mine += r.mine; tot.sys += r.sys; tot.match += r.match; tot.missed += r.missed.length; tot.open += checked;
+      d.className = "seat" + (s === focusSeat ? " focus" : "");
+      const cap = seats[s] && seats[s].cap ? "#" + seats[s].cap : "";
+      const notCount = r.notT.length;
+      d.innerHTML = `<span class="nm">${s}</span><span class="cap">${cap}</span>` +
+        (SEAT_KEY[s] ? `<span class="key">${SEAT_KEY[s]}</span>` : "") +
+        `<div class="cnt">ระบบนับ <b class="s">${r.sys}</b> · ตรวจแล้ว <b class="m">${checked}</b></div>` +
+        ((r.missed.length || notCount)
+          ? `<div class="bad">${r.missed.length ? "ระบบพลาด " + r.missed.length : ""}${r.missed.length && notCount ? " · " : ""}${notCount ? "นับเกิน " + notCount : ""}</div>` : "");
+      d.onclick = () => setFocus(s);
+      grid.appendChild(d);
+    }
+  }
+  $("totals").innerHTML = `ระบบนับ <b style="color:var(--sys)">${tot.sys}</b> · ตรวจแล้ว <b class="must">${tot.open}</b>` +
+    ` · ระบบพลาด <b>${tot.missed}</b>`;
+
+  const box = $("events"); box.innerHTML = "";
+  $("evTitle").textContent = "รายการที่บันทึก" + (focusSeat ? " — " + focusSeat : " (ทุกที่นั่ง)");
+  let shown = 0;
+  events.forEach((e, i) => {
+    if (focusSeat && e.seat !== focusSeat) return;
+    shown++;
+    const d = document.createElement("div");
+    if (i === selected) d.className = "sel";
+    d.innerHTML = `<span class="${e.kind}">${e.seat}</span><span>${e.t.toFixed(2)} s</span>` +
+      `<span class="${e.kind}">${e.kind === "must" ? "โยน" : "ไม่ใช่"}</span><button class="del" title="ลบ">×</button>`;
+    d.onclick = () => { selected = i; v.pause(); v.currentTime = e.t; refresh(); };
+    d.querySelector(".del").onclick = (ev) => { ev.stopPropagation(); deleteEvents([e]); };
+    box.appendChild(d);
+  });
+  const bAll = $("bDelAll");
+  bAll.style.display = shown ? "" : "none";
+  bAll.textContent = focusSeat ? `ลบเฉลยของ ${focusSeat} ทั้งหมด (${shown})` : `ลบเฉลยทุกที่นั่ง (${shown})`;
+}
+
+function deleteEvents(list) {
+  const drop = new Set(list);
+  events = events.filter((e) => !drop.has(e));
+  added = added.filter((e) => !drop.has(e));
+  selected = -1; save(); refresh();
+}
+
+$("bDelAll").onclick = () => {
+  const list = focusSeat ? events.filter((e) => e.seat === focusSeat) : events.slice();
+  if (!list.length) return;
+  const who = focusSeat ? "ของ " + focusSeat : "ทุกที่นั่ง";
+  if (confirm(`ลบเฉลย${who} ${list.length} รายการ?`)) deleteEvents(list);
+};
+
+function refresh() {
+  $("bPlay").textContent = v.paused ? "▶ เล่น" : "❚❚ หยุด";
+  document.querySelectorAll("[data-rate]").forEach((b) => b.classList.toggle("on", Math.abs(parseFloat(b.dataset.rate) - v.playbackRate) < 1e-3));
+  $("bBoxes").classList.toggle("on", showBoxes);
+  $("bZoom").classList.toggle("on", zoom);
+  $("focusBanner").style.display = clipName ? "block" : "none";
+  const noCfg = !Object.keys(seats).length;
+  $("focusBanner").innerHTML = focusSeat
+    ? `กำลังกดเฉลย <b>${focusSeat}${seats[focusSeat] && seats[focusSeat].cap ? " #" + seats[focusSeat].cap : ""}</b> — เห็นโยนกด <b>D</b>`
+    : noCfg
+      ? `<span style="color:var(--sys)">ยังไม่ได้โหลด config ที่นั่ง จึงคลิกตัวคนไม่ได้</span> — กด "เปิดไฟล์ ▾" แล้วเลือก config ที่นั่ง` +
+        (location.protocol === "file:" ? `<br>หรือเปิดหน้านี้ด้วย <b>python serve_label_tool.py ${clipName || "&lt;ชื่อคลิป&gt;"}</b> จะโหลดให้เอง` : "")
+      : "เลือกที่นั่งทางขวา หรือคลิกตัวคนในคลิป";
+  if (lanes.height !== Math.max(1, seatList().length) * LANE_H + 16) layout();
+  renderSide(); drawLanes(); drawOverlay();
+}
+
+(function loop() {
+  $("time").textContent = v.currentTime.toFixed(2) + " s" + (v.duration ? " / " + v.duration.toFixed(0) : "");
+  drawOverlay(); drawLanes();
+  requestAnimationFrame(loop);
+})();
+
+// last, so every function and constant above is defined before anything is loaded
+if (location.protocol.startsWith("http")) autoLoad();
+</script>
+</body>
+</html>

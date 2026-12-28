@@ -1,0 +1,7 @@
+ultralytics>=8.3.0
+openvino
+opencv-python
+numpy
+paddlepaddle
+paddleocr>=3.0.0
+imageio-ffmpeg

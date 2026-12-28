@@ -1,0 +1,33 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Videos, results and training data (large, shows workers): back up separately
+/videos/
+/output/
+/runs/
+/dataset/
+/datasets/
+*.mp4
+*.avi
+*.npz
+
+# Model weights
+/models/
+*.pt
+*.onnx
+
+# Third-party tools
+/tools/
+/cvat-develop/
+/cvat-develop.zip
+
+*.log

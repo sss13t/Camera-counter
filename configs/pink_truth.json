@@ -1,0 +1,156 @@
+{
+ "20261221-162124": {
+  "note": "checked by eye on 2026-12-21/22; times in seconds; a drop counts as found within 0.8 s",
+  "must": {
+   "T1": [
+    161.17,
+    182.3,
+    219.83
+   ],
+   "B1": [
+    147.07
+   ],
+   "B4": [
+    98.0,
+    137.37,
+    144.9,
+    171.67,
+    176.7,
+    182.67
+   ],
+   "T3": [
+    230.1
+   ],
+   "T5": [
+    93.8,
+    125.13,
+    150.47,
+    162.77
+   ],
+   "T7": [
+    149.4,
+    154.17
+   ]
+  },
+  "not": {
+   "B5": [
+    212.2
+   ],
+   "T5": [
+    157.37,
+    164.93,
+    201.77
+   ],
+   "B4": [
+    124.1,
+    164.77
+   ],
+   "B6": [
+    207.97
+   ]
+  },
+  "must_note": "T7 154.17 was first written as 155.27; the user confirmed on 2026-12-23 it is the same piece; T5 93.8 was first written as 95.53, the user confirmed 93.8 (2026-12-23); T5 150.47 + 162.77 = gentle drops found by the 'placed' rule, user confirmed real",
+  "not_note": "B5 212.2 = a tray carried past shifts the tray picture (still counted, known); the others = arms passing or no drop"
+ },
+ "20261221-151319": {
+  "note": "the user confirmed the trays and counts of this clip; these are neighbour arms over B3's tray",
+  "must": {},
+  "not": {
+   "B3": [
+    39.0,
+    70.87
+   ],
+   "T4": [
+    25.83
+   ]
+  },
+  "not_note": "T4 25.83 = the worker lifting / sliding the full tray out (user, 2026-12-23); caught by shift_check"
+ },
+ "20261221-162904blur": {
+  "note": "started by pink_learn.py --answer on 2026-12-23; times in seconds; a drop counts as found within 0.8 s",
+  "must": {
+   "T2": [
+    54.9,
+    74.37
+   ],
+   "B6": [
+    72.63,
+    56.7
+   ],
+   "B3": [
+    65.4
+   ],
+   "T5": [
+    91.07,
+    111.53,
+    60.0
+   ],
+   "B1": [
+    48.53
+   ],
+   "T4": [
+    130.6,
+    50.33,
+    94.7,
+    149.23
+   ],
+   "T3": [
+    137.07,
+    7.63
+   ],
+   "T1": [
+    88.43,
+    102.37
+   ],
+   "T6": [
+    136.8,
+    162.43
+   ],
+   "T7": [
+    50.37,
+    136.9
+   ]
+  },
+  "not": {
+   "B6": [
+    63.3,
+    138.67
+   ],
+   "T5": [
+    98.5,
+    184.77
+   ],
+   "B7": [
+    120.4,
+    196.27
+   ],
+   "B4": [
+    80.3
+   ],
+   "T1": [
+    23.4,
+    43.53,
+    25.47
+   ],
+   "B3": [
+    136.77
+   ],
+   "T2": [
+    29.13,
+    34.5
+   ],
+   "T6": [
+    177.0,
+    71.6,
+    181.57,
+    37.9
+   ],
+   "B1": [
+    26.4,
+    20.63,
+    124.57
+   ]
+  },
+  "must_note": "B1 48.53 was first written as 47.2; the user confirmed on 2026-12-23 it is the same piece"
+ }
+}

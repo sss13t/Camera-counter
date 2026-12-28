@@ -1,0 +1,417 @@
+{
+ "video": "VDO4_full.avi",
+ "fps": 25.0,
+ "ambiguous_s": {
+  "T4": [
+   7.64
+  ],
+  "B1": [
+   6.72,
+   8.36
+  ]
+ },
+ "tosses": [
+  {
+   "station": "B2",
+   "from_s": 0.0,
+   "to_s": 10.56,
+   "tosses_s": [
+    0.44,
+    4.36,
+    8.2
+   ],
+   "source": "eye-labelled"
+  },
+  {
+   "station": "B3",
+   "from_s": 0.0,
+   "to_s": 10.56,
+   "tosses_s": [
+    1.64,
+    4.04,
+    7.64,
+    9.56
+   ],
+   "source": "eye-labelled"
+  },
+  {
+   "station": "T3",
+   "from_s": 0.0,
+   "to_s": 10.56,
+   "tosses_s": [
+    1.8,
+    4.8,
+    6.92,
+    8.96
+   ],
+   "source": "eye-labelled"
+  },
+  {
+   "station": "B5",
+   "from_s": 0.0,
+   "to_s": 10.56,
+   "tosses_s": [
+    2.64,
+    6.16,
+    9.2
+   ],
+   "source": "eye-labelled"
+  },
+  {
+   "station": "B1",
+   "from_s": 0.0,
+   "to_s": 10.56,
+   "tosses_s": [
+    3.6,
+    10.04
+   ],
+   "source": "eye-labelled"
+  },
+  {
+   "station": "T2",
+   "from_s": 0.0,
+   "to_s": 10.56,
+   "tosses_s": [
+    1.92,
+    4.16,
+    6.72,
+    9.92
+   ],
+   "source": "eye-labelled"
+  },
+  {
+   "station": "B6",
+   "from_s": 0.0,
+   "to_s": 10.56,
+   "tosses_s": [
+    0.72,
+    4.52,
+    8.68
+   ],
+   "source": "eye-labelled"
+  },
+  {
+   "station": "T4",
+   "from_s": 0.0,
+   "to_s": 31.68,
+   "tosses_s": [
+    1.88,
+    3.8,
+    9.96,
+    12.0,
+    14.0,
+    15.88,
+    19.88,
+    21.32,
+    22.6,
+    25.88,
+    27.4,
+    29.08,
+    31.12
+   ],
+   "source": "eye-labelled"
+  },
+  {
+   "station": "T4",
+   "from_s": 36.0,
+   "to_s": 57.12,
+   "tosses_s": [
+    38.56,
+    40.44,
+    43.04,
+    46.08,
+    47.52,
+    49.04,
+    51.2,
+    52.64,
+    54.72,
+    56.32
+   ],
+   "source": "eye-labelled"
+  },
+  {
+   "station": "T6",
+   "from_s": 0.0,
+   "to_s": 31.68,
+   "tosses_s": [
+    0.4,
+    2.88,
+    15.6,
+    18.0,
+    19.88,
+    21.52,
+    23.76,
+    26.12,
+    28.16,
+    29.88
+   ],
+   "source": "eye-labelled"
+  },
+  {
+   "station": "T6",
+   "from_s": 36.0,
+   "to_s": 46.56,
+   "tosses_s": [
+    35.96,
+    40.32,
+    41.96,
+    44.52
+   ],
+   "source": "eye-labelled"
+  },
+  {
+   "station": "T5",
+   "from_s": 24.0,
+   "to_s": 34.56,
+   "tosses_s": [
+    25.88,
+    28.4,
+    32.0
+   ],
+   "source": "eye-labelled"
+  },
+  {
+   "station": "B4",
+   "from_s": 24.0,
+   "to_s": 34.56,
+   "tosses_s": [
+    25.52,
+    28.64,
+    31.48,
+    33.12
+   ],
+   "source": "eye-labelled"
+  },
+  {
+   "station": "B7",
+   "from_s": 10.56,
+   "to_s": 21.12,
+   "tosses_s": [
+    12.88,
+    15.72
+   ],
+   "source": "eye-labelled"
+  },
+  {
+   "station": "B7",
+   "from_s": 24.0,
+   "to_s": 34.56,
+   "tosses_s": [
+    25.16,
+    27.4,
+    30.08,
+    34.44
+   ],
+   "source": "eye-labelled"
+  },
+  {
+   "station": "B7",
+   "from_s": 36.0,
+   "to_s": 46.56,
+   "tosses_s": [
+    37.52,
+    40.04,
+    42.84,
+    46.04
+   ],
+   "source": "eye-labelled"
+  },
+  {
+   "station": "T3",
+   "from_s": 63.6,
+   "to_s": 91.88,
+   "tosses_s": [
+    70.6,
+    73.92,
+    77.68,
+    80.32,
+    82.4,
+    85.24,
+    87.76
+   ],
+   "source": "eye-labelled extras check"
+  },
+  {
+   "station": "T6",
+   "from_s": 0.0,
+   "to_s": 16.5,
+   "tosses_s": [
+    0.4,
+    2.88,
+    15.6
+   ],
+   "source": "eye-labelled extras check",
+   "note": "to_s 16.0 -> 16.5: user 2026-12-23 confirmed 15.6 and the count at 16.24 are the same toss"
+  }
+ ],
+ "windows": [
+  {
+   "station": "T1",
+   "from_s": 76.5,
+   "to_s": 80.5,
+   "count": 2,
+   "note": "77.1 + 79.4 both real (rhythm)"
+  },
+  {
+   "station": "T2",
+   "from_s": 17.5,
+   "to_s": 22.5,
+   "count": 1,
+   "note": "user: 20.4 is not a toss"
+  },
+  {
+   "station": "T2",
+   "from_s": 59.5,
+   "to_s": 69.5,
+   "count": 1,
+   "note": "one left-hand dip at 61.4; counted early at 59.8"
+  },
+  {
+   "station": "T2",
+   "from_s": 80.0,
+   "to_s": 83.0,
+   "count": 1,
+   "note": "81.4 real"
+  },
+  {
+   "station": "T3",
+   "from_s": 12.5,
+   "to_s": 15.5,
+   "count": 1,
+   "note": "two reaches without peeling = one"
+  },
+  {
+   "station": "T3",
+   "from_s": 62.0,
+   "to_s": 70.3,
+   "count": 1,
+   "note": "62.5 only"
+  },
+  {
+   "station": "T3",
+   "from_s": 76.0,
+   "to_s": 79.5,
+   "count": 1,
+   "note": "77.7 real"
+  },
+  {
+   "station": "T4",
+   "from_s": 59.5,
+   "to_s": 62.5,
+   "count": 2,
+   "note": "60.3 + 61.8 separate reaches"
+  },
+  {
+   "station": "T4",
+   "from_s": 81.5,
+   "to_s": 89.2,
+   "count": 3,
+   "note": "user: 83.48 and 88.56 extra"
+  },
+  {
+   "station": "T5",
+   "from_s": 80.0,
+   "to_s": 83.8,
+   "count": 1,
+   "note": "80.4-82.4 one sorting session"
+  },
+  {
+   "station": "T6",
+   "from_s": 86.0,
+   "to_s": 90.3,
+   "count": 1,
+   "note": "88.9 real"
+  },
+  {
+   "station": "B1",
+   "from_s": 33.0,
+   "to_s": 41.5,
+   "count": 1,
+   "note": "38.8 real, 40.1 repeat"
+  },
+  {
+   "station": "B2",
+   "from_s": 43.5,
+   "to_s": 48.8,
+   "count": 1,
+   "note": "44.5 toss, 46-48 rummaging"
+  },
+  {
+   "station": "B3",
+   "from_s": 83.5,
+   "to_s": 88.6,
+   "count": 2,
+   "note": "84.9 + 86.8-88.0"
+  },
+  {
+   "station": "B4",
+   "from_s": 82.0,
+   "to_s": 86.2,
+   "count": 1,
+   "note": "one reach 84.4-85.6"
+  },
+  {
+   "station": "B5",
+   "from_s": 66.2,
+   "to_s": 68.9,
+   "count": 1,
+   "note": "66.5 real, 67.7 peeling"
+  },
+  {
+   "station": "B5",
+   "from_s": 83.0,
+   "to_s": 89.2,
+   "count": 1,
+   "note": "85.7 real, 87.4 peeling"
+  },
+  {
+   "station": "B6",
+   "from_s": 16.5,
+   "to_s": 19.5,
+   "count": 1,
+   "note": "one long reach"
+  },
+  {
+   "station": "B6",
+   "from_s": 76.5,
+   "to_s": 80.0,
+   "count": 1,
+   "note": "77.2-79.4 one session"
+  },
+  {
+   "station": "B7",
+   "from_s": 29.0,
+   "to_s": 32.0,
+   "count": 1,
+   "note": "30.0 real, 31.2 not"
+  },
+  {
+   "station": "B7",
+   "from_s": 77.5,
+   "to_s": 79.0,
+   "count": 1,
+   "note": "78.0 real"
+  },
+  {
+   "station": "B7",
+   "from_s": 81.0,
+   "to_s": 84.0,
+   "count": 1,
+   "note": "one toss"
+  },
+  {
+   "station": "T6",
+   "from_s": 45.72,
+   "to_s": 46.92,
+   "count": 0,
+   "note": "user 2026-12-23: T6 46.3 = grab from the pile, not a toss"
+  },
+  {
+   "station": "B7",
+   "from_s": 45.44,
+   "to_s": 46.64,
+   "count": 1,
+   "note": "user 2026-12-23: B7 46.04 is a real toss"
+  }
+ ]
+}

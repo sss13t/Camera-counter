@@ -1,0 +1,21 @@
+{
+ "20261223-135927": {
+  "note": "reaches into the outer belt lane, checked by eye frame by frame (0.25 s strips, zoomed where unsure) on 2026-12-24; a reach counts as found within 0.6 s",
+  "windows": [
+   {"seat": "T4", "from": 35.5, "to": 66.5, "reaches": [36.0, 40.25, 44.25, 50.0, 54.5, 58.5, 62.25, 65.5]},
+   {"seat": "B3", "from": 35.5, "to": 51.5, "reaches": [36.75, 43.5, 50.6]},
+   {"seat": "T7", "from": 0.0, "to": 15.5, "reaches": [1.0, 6.3, 14.4], "ambiguous": [[12.9, 13.9]],
+    "note": "3.5-4.75 looked like a reach in the small strip but the hands stay at the box (zoomed); 13.0-13.75 a hand at the right box edge, owner unclear"},
+   {"seat": "T2", "from": 70.0, "to": 85.0, "reaches": [71.5, 76.5, 83.0]},
+   {"seat": "T8", "from": 100.0, "to": 115.0, "reaches": [103.0, 107.25, 113.0], "ambiguous": [[102.2, 102.8]]},
+   {"seat": "B2", "from": 120.0, "to": 135.0, "reaches": [122.0, 125.3, 128.0, 133.2], "ambiguous": [[129.0, 130.0], [133.8, 135.0]]},
+   {"seat": "B4", "from": 150.0, "to": 165.0, "reaches": [151.0, 155.5, 159.5], "ambiguous": [[156.6, 157.6]]}
+  ]
+ },
+ "20261223-135849": {
+  "note": "same check as 135927; this clip has no black boxes, hands peel right at the lane edge, so only deep reaches are listed and edge touches are ambiguous",
+  "windows": [
+   {"seat": "T4", "from": 30.0, "to": 45.0, "reaches": [33.0, 37.75, 42.5], "ambiguous": [[30.2, 31.0], [39.0, 41.0]]}
+  ]
+ }
+}
